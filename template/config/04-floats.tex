@@ -67,17 +67,20 @@
 \IfFileExists{algorithm2e.sty}{
   \RequirePackage[ruled,linesnumbered]{algorithm2e}
   \SetAlgorithmName{Algorithm}{Algorithm}{List of Algorithms}
+  \SetAlgoCaptionLayout{centering}
 }{}
 
-% 代码高亮（可选）
-\IfFileExists{minted.sty}{
+% 代码高亮（可选：minted 需要 -shell-escape 与 Python Pygments，默认不自动加载以免本地编译报错）
+% 如需启用，可在 main.tex 中传入 minted 选项：\documentclass[a4paper,minted]{template/hkustgz-thesis}
+% 并使用 xelatex -shell-escape 编译
+\ifhkustgz@minted
   \RequirePackage{minted}
   \setminted{
     fontsize=\small,
     breaklines=true,
     frame=single
   }
-}{}
+\fi
 
 % 颜色支持
 \RequirePackage{xcolor}

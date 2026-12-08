@@ -41,29 +41,7 @@
 
 \titlespacing*{\subsubsection}{3em}{3.25ex plus 1ex minus .2ex}{1.5ex plus .2ex}
 
-% 目录样式配置
-\RequirePackage{titletoc}
-
-% Chapter 在目录中的样式
-\titlecontents{chapter}[0pt]
-  {}
-  {\makebox[1.5em][l]{\thecontentslabel}}
-  {}
-  {\titlerule*[0.5pc]{.}\contentspage}
-
-% Section 在目录中的样式
-\titlecontents{section}[1.5em]
-  {}
-  {\thecontentslabel\hspace{0.5em}}
-  {}
-  {\titlerule*[0.5pc]{.}\contentspage}
-
-% Subsection 在目录中的样式
-\titlecontents{subsection}[3.8em]
-  {}
-  {\thecontentslabel\hspace{0.5em}}
-  {}
-  {\titlerule*[0.5pc]{.}\contentspage}
+% 目录样式由 hkustgz-thesis.cls 中的 tocloft 统一配置（避免与 titletoc 冲突）
 
 % ============================================================
 % 附录格式自动处理

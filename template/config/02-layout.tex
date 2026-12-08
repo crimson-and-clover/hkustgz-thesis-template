@@ -12,8 +12,8 @@
   headsep=20pt,      % 页眉与正文间距
   footskip=30pt,     % 页脚与正文间距
   includemp=false,   % 不包含边注区域
-  includehead=false,  % 包含页眉在正文区域内
-  includefoot=false,  % 包含页脚在正文区域内
+  includehead=false, % 不包含页眉在正文区域内
+  includefoot=false, % 不包含页脚在正文区域内
 }
 
 % 段落设置
@@ -49,8 +49,8 @@
   \renewcommand{\headrulewidth}{0pt}
 }
 
-% 页眉线宽度
-\renewcommand{\headrulewidth}{0.4pt}
+% 页眉线宽度（页眉留空时不显示横线）
+\renewcommand{\headrulewidth}{0pt}
 
 % 目录深度设置
 \setcounter{tocdepth}{2}      % 目录显示到 subsection

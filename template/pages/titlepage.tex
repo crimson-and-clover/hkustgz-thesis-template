@@ -5,6 +5,7 @@
 
 % 存储论文信息的变量
 \def\@title{}
+\def\@titlecn{}
 \def\@author{}
 \def\@degree{}
 \def\@degreeabbr{}
@@ -20,6 +21,7 @@
 \def\@cosupervisor{}
 
 % 用户命令：设置论文信息
+\newcommand{\titlecn}[1]{\gdef\@titlecn{#1}}
 % 设置学位：\degree[简称]{全称}
 % 例如：\degree[\MPhilabbr]{\MPhil} 或 \degree[MPhil]{Master of Philosophy}
 \newcommand{\degree}[2][]{%
@@ -54,7 +56,9 @@
 % 生成封面页
 \renewcommand{\maketitle}{%
   \begin{titlepage}
-    \thispagestyle{plain}
+    \thispagestyle{empty}
+    \phantomsection
+    \addcontentsline{toc}{chapter}{Title Page}
     \centering
     \vspace*{1cm}
     
@@ -88,6 +92,7 @@
     % {\small Copyright \copyright\ \@author\ \the\year\par}
     
   \end{titlepage}
-  
-  \addcontentsline{toc}{chapter}{Title Page}
+  % report 类的 titlepage 环境在 oneside 模式下结束时会把页码重置为 1，
+  % 这里显式推进到 2，使英文摘要从 ii 开始编号（封面计为 i 且不印页码）
+  \setcounter{page}{2}
 }

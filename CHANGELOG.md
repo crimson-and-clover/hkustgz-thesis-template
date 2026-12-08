@@ -10,6 +10,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 - Degree abbreviation/full name support: `\degree[abbr]{full}` command
 - Added abbreviation macros: `\MPhilabbr`, `\PhDabbr`, `\MScabbr`
+- Added `\titlecn{...}` command for Chinese abstract title
+- Added optional `minted` class option (`\documentclass[a4paper,minted]{template/hkustgz-thesis}`)
+- Added `.latexmkrc` for `latexmk` XeLaTeX + Biber builds
 - GitHub Issue templates for bug reports and feature requests
 - Pull Request template
 - This CHANGELOG file
@@ -18,9 +21,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 - Updated signature page to use `\@degreeabbr` instead of hard-coded "MPhil"
+- **Breaking (minted users)**: `minted` is no longer auto-loaded by default so standard `xelatex` builds without `-shell-escape` succeed; existing theses using `minted` should pass the `minted` class option (e.g. `\documentclass[a4paper,minted]{template/hkustgz-thesis}`) or load `\usepackage{minted}` in `main.tex`
+- Updated GitHub Actions workflow to run on `pull_request` and use least-privilege permissions with a separate `release` job
 
 ### Fixed
 - Improved degree handling across title page and signature page
+- Fixed title page numbering (`\thispagestyle{empty}` and advancing page counter to `ii` for Abstract) and PDF bookmark anchors (`\phantomsection`)
+- Fixed missing `xspace` package for `\etal`/`\eg`/`\ie` macros
+- Fixed `ulem` turning `\emph{}` into underlines by passing `[normalem]`
+- Removed conflicting `titletoc` package (unified on `tocloft`)
+- Fixed stray header rule when header is empty and restored `\pagestyle{fancy}` in `\mainmatter`
+- Removed manual `\citep`/`\citet` overrides to preserve full `biblatex` `natbib=true` support
+- Updated README badges and documentation inconsistencies
 
 ## [1.0.0] - 2026-02-18
 

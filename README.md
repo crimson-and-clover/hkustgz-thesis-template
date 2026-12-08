@@ -6,15 +6,14 @@
 
 A modern LaTeX template for Master's and PhD theses at the Hong Kong University of Science and Technology (Guangzhou).
 
-[![GitHub stars](https://img.shields.io/github/stars/crimson-and-clover/hkustgz-thesis-template.svg?style=social)](https://github.com/crimson-and-clover/hkustgz-thesis-template/stargazers)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![GitHub release](https://img.shields.io/github/release/crimson-and-clover/hkustgz-thesis-template.svg)](https://github.com/crimson-and-clover/hkustgz-thesis-template/releases)
-[![Compile LaTeX](https://github.com/crimson-and-clover/hkustgz-thesis-template/actions/workflows/compile-latex.yml/badge.svg)](https://github.com/crimson-and-clover/hkustgz-thesis-template/actions/workflows/compile-latex.yml)
-<br>
-[![Last Commit](https://img.shields.io/github/last-commit/crimson-and-clover/hkustgz-thesis-template.svg)](https://github.com/crimson-and-clover/hkustgz-thesis-template/commits/master)
-[![Contributors](https://img.shields.io/github/contributors/crimson-and-clover/hkustgz-thesis-template.svg)](https://github.com/crimson-and-clover/hkustgz-thesis-template/graphs/contributors)
-[![Issues](https://img.shields.io/github/issues/crimson-and-clover/hkustgz-thesis-template.svg)](https://github.com/crimson-and-clover/hkustgz-thesis-template/issues)
-[![Repo Size](https://img.shields.io/github/repo-size/crimson-and-clover/hkustgz-thesis-template.svg)](https://github.com/crimson-and-clover/hkustgz-thesis-template)
+[![GitHub stars](https://img.shields.io/github/stars/crimson-and-clover/hkustgz-thesis-template?style=social)](https://github.com/crimson-and-clover/hkustgz-thesis-template/stargazers)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow)](https://opensource.org/licenses/MIT)
+[![GitHub release](https://img.shields.io/github/v/release/crimson-and-clover/hkustgz-thesis-template)](https://github.com/crimson-and-clover/hkustgz-thesis-template/releases)
+[![Compile LaTeX](https://github.com/crimson-and-clover/hkustgz-thesis-template/actions/workflows/compile-latex.yml/badge.svg?branch=master)](https://github.com/crimson-and-clover/hkustgz-thesis-template/actions/workflows/compile-latex.yml)
+
+[![Last Commit](https://img.shields.io/github/last-commit/crimson-and-clover/hkustgz-thesis-template)](https://github.com/crimson-and-clover/hkustgz-thesis-template/commits/master)
+[![XeLaTeX](https://img.shields.io/badge/LaTeX-XeLaTeX-008080)](https://tug.org/xetex/)
+[![Overleaf](https://img.shields.io/badge/Overleaf-Ready-47A141)](https://www.overleaf.com/)
 
 </div>
 
@@ -32,8 +31,8 @@ A modern LaTeX template for Master's and PhD theses at the Hong Kong University 
 .
 ├── main.tex                    # Main thesis file (user editing)
 ├── references.bib              # Bibliography database
+├── .latexmkrc                  # latexmk configuration (XeLaTeX + Biber)
 ├── chapters/                   # Chapter content
-│   ├── 00_dedication.tex
 │   ├── 01_acknowledgments.tex
 │   ├── 02_abstract.tex
 │   ├── 03_introduction.tex
@@ -45,7 +44,7 @@ A modern LaTeX template for Master's and PhD theses at the Hong Kong University 
 ├── figures/                    # Images and figures
 ├── template/                   # Template files (do not modify)
 │   ├── hkustgz-thesis.cls     # Main document class
-│   ├── fonts/                 # Windows fonts for CI/CD ⚠️ See warning below
+│   ├── fonts/                 # Optional local Windows fonts (see below)
 │   ├── config/                # Modular configurations
 │   │   ├── 01-fonts.tex
 │   │   ├── 02-layout.tex
@@ -83,14 +82,17 @@ If using [Overleaf](https://www.overleaf.com/):
 ### Local Compilation
 
 ```bash
-# Compile with XeLaTeX (run 3 times for cross-references)
+# Recommended: compile with latexmk (uses .latexmkrc automatically)
+latexmk main.tex
+
+# Or run XeLaTeX + Biber manually
 xelatex main.tex
 biber main
 xelatex main.tex
 xelatex main.tex
 ```
 
-Or use the provided LaTeX workshop configuration for VS Code.
+VS Code users with the LaTeX Workshop extension: the default `latexmk` recipe passes `-pdf` (which overrides `.latexmkrc` and invokes pdfLaTeX). Please select the **`latexmk (xelatex)`** recipe in LaTeX Workshop (or set `"latex-workshop.latex.recipe.default": "latexmk (xelatex)"` in your VS Code settings).
 
 ### Configuration
 
@@ -119,52 +121,24 @@ Edit the following in `main.tex`:
 
 Edit `template/config/01-fonts.tex` to customize fonts. The template automatically detects available CJK fonts in this priority:
 1. Source Han Serif/Sans SC
-2. SimSun/SimHei (Windows)
-3. Noto Serif/Sans CJK SC (Linux)
+2. Noto Serif/Sans CJK SC (Linux / CI)
+3. SimSun/SimHei (Windows)
 4. PingFang SC / Heiti TC (macOS)
 5. AR PL UMing (fallback)
 
-> ⚠️ **IMPORTANT: Windows Font Files in `template/fonts/`**
+> ℹ️ **Note on Optional Windows Fonts in `template/fonts/`**
 >
-> The `template/fonts/` directory contains Windows proprietary fonts (Times New Roman, Arial, Courier New) which are:
-> - **Only for CI/CD automation** - so GitHub Actions can compile without system fonts
-> - **Must be removed before open-sourcing** - these fonts are copyrighted by Microsoft
+> By default, `template/fonts/` is empty because Microsoft fonts (Times New Roman, Arial, Courier New) are proprietary and cannot be redistributed in an open-source repository.
 >
-> **Required Font Files:**
+> - **Automatic Fallback**: Without files in `template/fonts/`, the template automatically uses system-installed Microsoft fonts (Windows/macOS) or falls back to open-source TeX Gyre equivalents (Linux / GitHub Actions / Overleaf) — no configuration changes required.
+> - **Optional Local Fonts**: If you want exact Times New Roman / Arial / Courier New rendering in Linux or private CI/CD, copy the 12 `.ttf` files (`times*.ttf`, `arial*.ttf`, `cour*.ttf`) from `C:\Windows\Fonts\` into `template/fonts/`:
 >
-> If you need to use local font files (e.g., for CI/CD), copy these 12 font files from your Windows system:
->
-> ```
-> template/fonts/
-> ├── times.ttf       (Times New Roman Regular)
-> ├── timesbd.ttf     (Times New Roman Bold)
-> ├── timesbi.ttf     (Times New Roman Bold Italic)
-> ├── timesi.ttf      (Times New Roman Italic)
-> ├── arial.ttf       (Arial Regular)
-> ├── arialbd.ttf     (Arial Bold)
-> ├── arialbi.ttf     (Arial Bold Italic)
-> ├── ariali.ttf      (Arial Italic)
-> ├── cour.ttf        (Courier New Regular)
-> ├── courbd.ttf      (Courier New Bold)
-> ├── courbi.ttf      (Courier New Bold Italic)
-> └── couri.ttf       (Courier New Italic)
-> ```
->
-> **Copy from Windows System:**
 > ```powershell
-> # Run in PowerShell from project root
-> mkdir -Force template/fonts
+> # Run in PowerShell from project root (do NOT commit these to public repos)
 > Copy-Item "C:\Windows\Fonts\times*.ttf" template/fonts/
 > Copy-Item "C:\Windows\Fonts\arial*.ttf" template/fonts/
 > Copy-Item "C:\Windows\Fonts\cour*.ttf" template/fonts/
 > ```
->
-> **If you are a user of this template:**
-> - **Windows**: Fonts are already installed at `C:\Windows\Fonts\` - copy them to `template/fonts/` if needed for CI/CD
-> - **macOS**: Install Microsoft fonts or modify `template/config/01-fonts.tex` to use system fonts
-> - **Linux**: Install `ttf-mscorefonts-installer` or modify font config to use Liberation/TeX Gyre fonts
->
-> **Font Fallback**: The template automatically detects available fonts. If local font files are deleted, it will automatically fall back to system fonts or open-source alternatives (TeX Gyre series) - no code changes needed.
 
 ### Bibliography Style
 
@@ -200,10 +174,6 @@ To enable automatic releases when tagging:
 git tag -a v1.0.0 -m "Thesis version 1.0.0"
 git push origin v1.0.0
 ```
-
-## Contributing
-
-Contributions are welcome! Please feel free to submit issues or pull requests.
 
 ## Contributing
 

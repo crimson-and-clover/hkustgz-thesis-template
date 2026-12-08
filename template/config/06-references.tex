@@ -53,8 +53,8 @@
 % 针对参考文献列表的特殊排版微调
 \renewcommand*{\bibfont}{\small\raggedright} % 1. 稍微调小字号 2. 强制左对齐避免溢出
 
-% 允许在斜杠 (/) 后断行，专门对付 IEEE/CVF 这种词
-\renewcommand*{\UrlBreaks}{\do\/\do-\do\_}
+% 允许在斜杠 (/) 等符号后断行，专门对付 IEEE/CVF 这种词（延迟到 url 宏包加载后生效）
+\AtBeginDocument{\renewcommand*{\UrlBreaks}{\do\/\do-\do\_}}
 
 % ------------------------------------------------------------
 % 4. 打印参考文献命令（集成 sloppy 避坑指南）
@@ -70,8 +70,7 @@
 % ------------------------------------------------------------
 % 5. 兼容性与细节微调
 % ------------------------------------------------------------
-\DeclareRobustCommand{\citep}[2][]{\cite[#1]{#2}}
-\DeclareRobustCommand{\citet}[2][]{\textcite[#1]{#2}}
+% 注意：natbib=true 已由 biblatex 自动提供完整的 \citep / \citet（含双可选参数支持）
 
 % 确保方括号内编号正确对齐
 \DeclareFieldFormat{labelnumberwidth}{\mkbibbrackets{#1}}

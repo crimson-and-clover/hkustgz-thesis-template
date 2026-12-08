@@ -22,6 +22,11 @@
 % -----------------------------------------------------------
 % 2. 选项处理
 % -----------------------------------------------------------
+% 可选启用 minted 代码高亮（编译时需加 -shell-escape）
+\newif\ifhkustgz@minted
+\hkustgz@mintedfalse
+\DeclareOption{minted}{\hkustgz@mintedtrue}
+
 % 传递给 report 类的选项
 \DeclareOption*{%
   \PassOptionsToClass{\CurrentOption}{report}%
@@ -114,6 +119,7 @@
 % 正文开始的命令
 \newcommand{\mainmatter}{%
   \clearpage
+  \pagestyle{fancy}
   \pagenumbering{arabic}
   \setcounter{page}{1}
 }

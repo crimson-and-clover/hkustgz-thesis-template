@@ -12,6 +12,7 @@
 % 数学符号增强
 \RequirePackage{mathtools}     % amsmath 的扩展
 \RequirePackage{bm}            % 粗体数学符号
+\RequirePackage{xspace}        % 智能空格（供 \etal, \eg 等缩写宏使用）
 
 % 定理环境定义
 \theoremstyle{definition}
@@ -32,12 +33,6 @@
 % 证明环境
 \renewcommand{\proofname}{Proof}
 
-% 算法环境（伪代码）
-\IfFileExists{algorithm2e.sty}{
-  \RequirePackage[ruled,linesnumbered]{algorithm2e}
-  \SetAlgoCaptionLayout{centering}
-}{}
-
 % 常用数学命令
 \DeclareMathOperator*{\argmax}{arg\,max}
 \DeclareMathOperator*{\argmin}{arg\,min}
@@ -54,7 +49,7 @@
 \newcommand{\N}{\mathbb{N}}
 \newcommand{\Z}{\mathbb{Z}}
 \newcommand{\Q}{\mathbb{Q}}
-\newcommand{\C}{\mathbb{C}}
+\providecommand{\C}{\mathbb{C}}
 
 % 向量/矩阵符号（粗体）
 \newcommand{\vect}[1]{\boldsymbol{#1}}

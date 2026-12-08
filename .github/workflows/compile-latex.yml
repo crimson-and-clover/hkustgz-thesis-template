@@ -5,10 +5,12 @@ on:
         branches: [master, dev-*]
         tags:
             - "v*"
+    pull_request:
+        branches: [master]
     workflow_dispatch:
 
 permissions:
-    contents: write
+    contents: read
 
 jobs:
     build:
@@ -31,8 +33,19 @@ jobs:
                   name: thesis-pdf
                   path: main.pdf
 
+    release:
+        needs: build
+        if: github.ref_type == 'tag'
+        runs-on: ubuntu-24.04
+        permissions:
+            contents: write
+        steps:
+            - name: Download PDF
+              uses: actions/download-artifact@v6
+              with:
+                  name: thesis-pdf
+
             - name: Create Release
-              if: github.ref_type == 'tag'
               uses: softprops/action-gh-release@v2
               with:
                   files: main.pdf
