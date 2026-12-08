@@ -22,7 +22,7 @@ A modern LaTeX template for Master's and PhD theses at the Hong Kong University 
 - **Easy to Use**: Works with Overleaf, TeX Live, MiKTeX, and other modern LaTeX editors. Supports both English and Chinese text naturally.
 - **Clean Structure**: Template files are organized into separate folders. Want to change fonts? Just edit one file. Need to adjust margins? Go to another. No need to dig through hundreds of lines of code.
 - **Auto PDF Generation**: Push your changes to GitHub, and the PDF is built automatically. Download it from the Actions tab—no need to install LaTeX on every computer.
-- **Professional Formatting**: Follows HKUST(GZ) thesis guidelines. Chapter titles, page numbers, and citations are formatted correctly out of the box.
+- **Thesis Layout**: Uses the HKUST(GZ) sample page order, with lowercase Roman page numbers from the title page and Arabic numbering from Chapter 1.
 - **Modern Citations**: Uses the industry-standard IEEE citation style. Supports DOI links and arXiv preprints.
 
 ## Project Structure
@@ -92,7 +92,7 @@ xelatex main.tex
 xelatex main.tex
 ```
 
-VS Code users with the LaTeX Workshop extension: the default `latexmk` recipe passes `-pdf` (which overrides `.latexmkrc` and invokes pdfLaTeX). Please select the **`latexmk (xelatex)`** recipe in LaTeX Workshop (or set `"latex-workshop.latex.recipe.default": "latexmk (xelatex)"` in your VS Code settings).
+In VS Code, choose **LaTeX Workshop: Build with recipe → latexmk (latexmkrc)** to use the project's XeLaTeX and Biber settings. The default recipe passes `-pdf`, which selects pdfLaTeX.
 
 ### Configuration
 
@@ -100,6 +100,7 @@ Edit the following in `main.tex`:
 
 ```latex
 \title{Your Thesis Title}
+% \titlecn{你的中文论文标题}  % Optional, for the Chinese abstract
 \author{Your Name}
 % Degree setting: \degree[abbreviation]{full name}
 % Using predefined macros: \degree[\PhDabbr]{\PhD}  or \degree[\MPhilabbr]{\MPhil}  or \degree[\MScabbr]{\MSc}
@@ -116,6 +117,16 @@ Edit the following in `main.tex`:
 ```
 
 ## Customization
+
+### Code highlighting with minted
+
+From v2.0.0, enable the optional `minted` package by adding the class option in `main.tex`.
+
+```latex
+\documentclass[a4paper,minted]{template/hkustgz-thesis}
+```
+
+Install `minted` and its highlighting dependencies for your TeX distribution, then build trusted documents with `latexmk -shell-escape main.tex`. Existing papers using the `minted` environment need this option unless they already load the package themselves.
 
 ### Fonts
 
@@ -166,13 +177,13 @@ Edit `template/config/02-layout.tex` to adjust margins and spacing:
 
 ## GitHub Actions
 
-This template includes a GitHub Actions workflow that automatically compiles the thesis on every push to the `master` branch. The compiled PDF is available as an artifact in the Actions tab.
+GitHub Actions builds the thesis on pushes to `master` and `dev-*` and on pull requests targeting `master`. Download `main.pdf` from the `thesis-pdf` artifact in the Actions tab.
 
-To enable automatic releases when tagging:
+Pushing a new version tag publishes `main.pdf` to GitHub Releases. Replace `vX.Y.Z` with the new version.
 
 ```bash
-git tag -a v1.0.0 -m "Thesis version 1.0.0"
-git push origin v1.0.0
+git tag -a vX.Y.Z -m "Release vX.Y.Z"
+git push origin vX.Y.Z
 ```
 
 ## Contributing
@@ -194,4 +205,4 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 
 ---
 
-**Note**: This is an unofficial template. Please verify with your department's latest thesis guidelines before submission.
+This is an unofficial template. Check the [HKUST(GZ) thesis preparation guidelines and sample pages](https://fytgs.hkust-gz.edu.cn/rpg-handbook/guidelines-on-thesis-preparation) before submitting your thesis.

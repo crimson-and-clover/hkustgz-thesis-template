@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.0.0] - 2026-12-08
+
 ### Added
 - Degree abbreviation/full name support: `\degree[abbr]{full}` command
 - Added abbreviation macros: `\MPhilabbr`, `\PhDabbr`, `\MScabbr`
@@ -49,5 +51,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Title page, authorization page, signature page, abstract page
 - MIT License
 
-[Unreleased]: https://github.com/crimson-and-clover/hkustgz-thesis-template/compare/v1.0.0...HEAD
+[Unreleased]: https://github.com/crimson-and-clover/hkustgz-thesis-template/compare/v2.0.0...HEAD
+[2.0.0]: https://github.com/crimson-and-clover/hkustgz-thesis-template/compare/v1.0.0...v2.0.0
 [1.0.0]: https://github.com/crimson-and-clover/hkustgz-thesis-template/releases/tag/v1.0.0

@@ -22,7 +22,7 @@
 - **易于使用**：兼容 Overleaf、TeX Live、MiKTeX 等现代 LaTeX 编辑器。天然支持中英文混排。
 - **结构清晰**：模板文件按功能分目录组织。需要改字体？编辑一个文件即可。调整页边距？去另一个文件。无需在数百行代码中翻找。
 - **自动 PDF 生成**：推送到 GitHub 后自动编译生成 PDF。从 Actions 标签页下载即可——无需在每台电脑上安装 LaTeX。
-- **专业排版**：遵循 HKUST(GZ) 论文格式规范。章节标题、页码和引用格式开箱即用。
+- **论文版式**：按 HKUST(GZ) 样张排列页面，封面起用小写罗马数字编号，正文第一章起用阿拉伯数字编号。
 - **现代引用**：使用行业标准的 IEEE 引用格式。支持 DOI 链接和 arXiv 预印本。
 
 ## 项目结构
@@ -92,7 +92,7 @@ xelatex main.tex
 xelatex main.tex
 ```
 
-VS Code 用户使用 LaTeX Workshop 插件时，默认 `latexmk` recipe 会传入 `-pdf` 参数（会覆盖 `.latexmkrc` 并调用 pdfLaTeX）。请在 LaTeX Workshop 中选择 **`latexmk (xelatex)`** recipe，或在 VS Code 设置中配置 `"latex-workshop.latex.recipe.default": "latexmk (xelatex)"`。
+在 VS Code 中选择 **LaTeX Workshop: Build with recipe → latexmk (latexmkrc)**，使用项目配置的 XeLaTeX 和 Biber。插件的默认配方会传入 `-pdf`，从而调用 pdfLaTeX。
 
 ### 配置
 
@@ -100,6 +100,7 @@ VS Code 用户使用 LaTeX Workshop 插件时，默认 `latexmk` recipe 会传�
 
 ```latex
 \title{你的论文标题}
+% \titlecn{你的中文论文标题}  % 可选，用于中文摘要
 \author{你的姓名}
 % 学位设置：\degree[简称]{全称}
 % 使用预定义宏：\degree[\MPhilabbr]{\MPhil}  或 \degree[\PhDabbr]{\PhD}  或 \degree[\MScabbr]{\MSc}
@@ -111,11 +112,21 @@ VS Code 用户使用 LaTeX Workshop 插件时，默认 `latexmk` recipe 会传�
 \advisor{XXX 教授}
 \cosupervisor{YYY 教授}      % 合作导师（可选）
 \depthead{ZZZ 教授}{Thrust 名称}   % 格式：\depthead{姓名}{Thrust}
-\titlepagedate{2026年3月}    % 标题页：年月格式
-\authdate{2026年3月25日}     % 授权页/签名页：年月日格式
+\titlepagedate{March 2026}   % 封面使用英文月、年
+\authdate{25 March 2026}     % 授权页和签名页使用日、英文月、年
 ```
 
 ## 自定义
+
+### 使用 minted 高亮代码
+
+从 v2.0.0 起，如需使用 `minted`，请在 `main.tex` 的文档类选项中启用。
+
+```latex
+\documentclass[a4paper,minted]{template/hkustgz-thesis}
+```
+
+按照所用 TeX 发行版的说明安装 `minted` 和高亮依赖，然后对可信文档运行 `latexmk -shell-escape main.tex`。已有论文如果使用了 `minted` 环境，且导言区没有自行加载该宏包，升级后需要添加这个选项。
 
 ### 字体
 
@@ -166,13 +177,13 @@ VS Code 用户使用 LaTeX Workshop 插件时，默认 `latexmk` recipe 会传�
 
 ## GitHub Actions
 
-本模板包含 GitHub Actions 工作流，每次推送到 `master` 分支时自动编译论文。编译好的 PDF 可在 Actions 标签页中下载。
+推送到 `master` 或 `dev-*` 分支，或向 `master` 发起 Pull Request 时，GitHub Actions 会构建论文。可在 Actions 的 `thesis-pdf` 构建产物中下载 `main.pdf`。
 
-启用标签自动发布：
+推送新版本标签会在 GitHub Releases 发布 `main.pdf`。将 `vX.Y.Z` 替换为新版本号。
 
 ```bash
-git tag -a v1.0.0 -m "论文版本 1.0.0"
-git push origin v1.0.0
+git tag -a vX.Y.Z -m "Release vX.Y.Z"
+git push origin vX.Y.Z
 ```
 
 ## 贡献
@@ -194,4 +205,4 @@ git push origin v1.0.0
 
 ---
 
-**注意**：此为非官方模板。提交前请与贵系的最新论文格式规范核实。
+这是非官方模板。提交论文前，请查阅 [HKUST(GZ) 论文撰写指南及样张](https://fytgs.hkust-gz.edu.cn/rpg-handbook/guidelines-on-thesis-preparation)。

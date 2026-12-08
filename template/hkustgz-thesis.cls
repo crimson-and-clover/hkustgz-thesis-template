@@ -1,6 +1,6 @@
 % ============================================================
 % HKUST(GZ) THESIS DOCUMENT CLASS
-% Version 1.0.0 (Modern LaTeX)
+% Version 2.0.0 (Modern LaTeX)
 % 
 % 香港科技大学（广州）学位论文 LaTeX 模板
 % 
@@ -17,7 +17,7 @@
 % 1. 基础声明
 % -----------------------------------------------------------
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesClass{template/hkustgz-thesis}[2026/02/25 v1.0.0 HKUST(GZ) Thesis Class]
+\ProvidesClass{template/hkustgz-thesis}[2026/12/08 v2.0.0 HKUST(GZ) Thesis Class]
 
 % -----------------------------------------------------------
 % 2. 选项处理
@@ -129,7 +129,7 @@
 % -----------------------------------------------------------
 \AtBeginDocument{%
   \typeout{=================================================}
-  \typeout{HKUST(GZ) Thesis Class v1.0.0}
+  \typeout{HKUST(GZ) Thesis Class v2.0.0}
   \typeout{Compiler: XeLaTeX}
   \typeout{=================================================}
 }
