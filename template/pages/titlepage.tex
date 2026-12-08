@@ -56,7 +56,7 @@
 % 生成封面页
 \renewcommand{\maketitle}{%
   \begin{titlepage}
-    \thispagestyle{empty}
+    \thispagestyle{plain}
     \phantomsection
     \addcontentsline{toc}{chapter}{Title Page}
     \centering
@@ -93,6 +93,6 @@
     
   \end{titlepage}
   % report 类的 titlepage 环境在 oneside 模式下结束时会把页码重置为 1，
-  % 这里显式推进到 2，使英文摘要从 ii 开始编号（封面计为 i 且不印页码）
+  % 这里显式推进到 2，使英文摘要从 ii 开始编号（封面为 i）
   \setcounter{page}{2}
 }

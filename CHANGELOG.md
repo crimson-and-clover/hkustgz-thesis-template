@@ -26,7 +26,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 - Improved degree handling across title page and signature page
-- Fixed title page numbering (`\thispagestyle{empty}` and advancing page counter to `ii` for Abstract) and PDF bookmark anchors (`\phantomsection`)
+- Fixed title page numbering (prints `i` per official sample pages, advances page counter to `ii` for Abstract), added `Table of Contents` entry to TOC, and fixed PDF bookmark anchors (`\phantomsection`)
 - Fixed missing `xspace` package for `\etal`/`\eg`/`\ie` macros
 - Fixed `ulem` turning `\emph{}` into underlines by passing `[normalem]`
 - Removed conflicting `titletoc` package (unified on `tocloft`)
